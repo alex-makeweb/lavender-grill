@@ -1169,3 +1169,77 @@ body {
     }
     .dish-1 { top: -36px; margin-left: -36px; }
 }
+/* === ФИКС МОБИЛЬНОЙ ВЕРСИИ === */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden !important;
+}
+
+@media (max-width: 768px) {
+    /* 1. Прячем лишние пункты в шапке, оставляем только логотип и корзину */
+    .nav {
+        display: none !important;
+    }
+
+    .header-inner {
+        padding: 0 16px;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 17px;
+        white-space: nowrap;
+    }
+
+    .cart-btn {
+        padding: 7px 14px;
+        font-size: 13px;
+    }
+
+    /* 2. Убираем сдвиги вправо и фиксируем ширину секций по экрану телефона */
+    .hero,
+    .sheet-section,
+    .orbit-section,
+    .menu-section,
+    .footer {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+    }
+
+    .hero-stage {
+        min-height: 360px;
+    }
+
+    .hero-title {
+        font-size: 38px !important;
+    }
+
+    .title-left {
+        text-align: left !important;
+        padding-left: 4% !important;
+        transform: none !important;
+    }
+
+    .title-italic-top {
+        text-align: right !important;
+        padding-left: 0 !important;
+        padding-right: 4% !important;
+        margin-top: 2px !important;
+    }
+
+    .title-bottom {
+        text-align: center !important;
+        padding-left: 0 !important;
+        margin-top: 205px !important;
+    }
+
+    .model-wrap {
+        padding-right: 0 !important;
+    }
+
+    model-viewer {
+        width: 230px !important;
+        height: 230px !important;
+    }
+}
