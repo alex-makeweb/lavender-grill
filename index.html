@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаванда Гриль — Крафтовая бургерная</title>
+    <!-- Шрифты: элегантная антиква с курсивом + современный гротеск -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Компонент Google для 3D-моделей -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-dot">✦</span> Лаванда <span>Гриль</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#philosophy">О кухне</a>
+                <a href="#hits">Хиты</a>
+                <a href="#menu">Меню</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+
+            <button class="cart-btn" id="open-cart">
+                <span>Корзина</span>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Первый экран (Hero с 3D-бургером и типографикой как на референсе) -->
+        <section class="hero" id="hero">
+        <!-- Парящие звёзды по бокам (реагируют на скролл) -->
+        <div class="float-item star-1" data-speed="0.18">✦</div>
+        <div class="float-item star-2" data-speed="-0.14">✧</div>
+        <div class="float-item star-3" data-speed="0.22">⋆</div>
+        <div class="float-item star-4" data-speed="-0.19">✦</div>
+        <div class="float-item star-5" data-speed="0.12">✧</div>
+        <div class="float-item star-6" data-speed="-0.16">✦</div>
+        <div class="float-item star-7" data-speed="0.25">⋆</div>
+        <div class="float-item star-8" data-speed="-0.11">✧</div>
+        <div class="float-item glow-orb"></div>
+
+        <div class="container hero-container">
+            <div class="hero-badge">Крафтовые бургеры на открытом огне</div>
+
+            <div class="hero-stage">
+                <h1 class="hero-title">
+                    <span class="title-left" data-speed="-0.05">Больше,</span>
+                    <span class="title-italic-top" data-speed="0.06">сочнее вкус</span>
+                    <span class="title-bottom" data-speed="-0.04">чем бургер</span>
+                </h1>
+
+                <div class="model-wrap" id="model-wrap">
+                    <model-viewer
+                        id="burger-3d"
+                        src="source/burger.glb"
+                        alt="3D Бургер Лаванда Гриль"
+                        auto-rotate
+                        auto-rotate-delay="0"
+                        rotation-per-second="8deg"
+                        bounds="tight"
+                        camera-target="auto auto auto"
+                        camera-orbit="0deg 76deg 105%"
+                        shadow-intensity="1"
+                        exposure="1.1"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+            </div>
+
+
+
+            <div class="hero-bottom">
+                <p class="hero-sub">
+                    Мраморная говядина, воздушная бриошь и авторские соусы с лёгкой нотой пряных трав.
+                </p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn-primary">Открыть меню</a>
+                    <a href="#philosophy" class="btn-ghost">Наша подача ↓</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Заглушка для плавного перехода ко 2-му этапу (контрастная светлая секция, которая наезжает на тёмный Hero) -->
+        <!-- Светлая наезжающая панель (Этап 2: Философия, Бегущая лента и Орбита) -->
+    <section class="sheet-section" id="philosophy">
+        <div class="container">
+            <!-- Блок 2.1: Философия кухни с крупной антиквой -->
+            <div class="philosophy-grid reveal">
+                <div class="philosophy-photo">
+                    <img src="img/craft_burger.jpg" alt="Фирменный крафтовый бургер">
+                    <span class="photo-tag">✦ Мраморная говядина 100%</span>
+                </div>
+                <div class="philosophy-content">
+                    <span class="pill">О нашей кухне</span>
+                    <h2 class="section-serif">
+                        Жарим с первой минуты. <span>Варим соусы</span> сами каждое утро.
+                    </h2>
+                    <p class="section-desc">
+                        Никаких замороженных заготовок. Воздушную булочку бриошь выпекаем на рассвете, котлету обжариваем на открытом огне до румяной корочки, а фирменный лавандово-смородиновый демиглас готовим по авторскому рецепту.
+                    </p>
+                    <div class="philosophy-stats">
+                        <div class="stat-item">
+                            <strong>12 мин</strong>
+                            <span>среднее время подачи</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>7 видов</strong>
+                            <span>домашних соусов</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 2.2: Двойная бесконечная бегущая лента (Marquee) -->
+        <div class="marquee-wrapper" id="hits">
+            <div class="marquee-track track-left">
+                <div class="marquee-group">
+                    <div class="marquee-card"><img src="img/double_smash.jpg" alt="Двойной смэш"><span>Двойной Смэш</span></div>
+                    <div class="marquee-card"><img src="img/truffle_burger.jpg" alt="Трюфельный гриль"><span>Трюфельный Гриль</span></div>
+                    <div class="marquee-card"><img src="img/french_fries.jpg" alt="Картофель фри с травами"><span>Фри с прованскими травами</span></div>
+                    <div class="marquee-card"><img src="img/bbq_wings.jpg" alt="Лаванда BBQ"><span>Лаванда BBQ</span></div>
+                    <div class="marquee-card"><img src="img/cheddar_melt_burger.jpg" alt="Чеддер Мелт"><span>Чеддер Мелт</span></div>
+                </div>
+                <!-- Дубликат для бесшовного цикла -->
+                <div class="marquee-group" aria-hidden="true">
+                    <div class="marquee-card"><img src="img/double_smash.jpg" alt=""><span>Двойной Смэш</span></div>
+                    <div class="marquee-card"><img src="img/truffle_burger.jpg" alt=""><span>Трюфельный Гриль</span></div>
+                    <div class="marquee-card"><img src="img/french_fries.jpg" alt=""><span>Фри с прованскими травами</span></div>
+                    <div class="marquee-card"><img src="img/bbq_wings.jpg" alt=""><span>Лаванда BBQ</span></div>
+                    <div class="marquee-card"><img src="img/cheddar_melt_burger.jpg" alt=""><span>Чеддер Мелт</span></div>
+                </div>
+            </div>
+
+            <div class="marquee-track track-right">
+                <div class="marquee-group">
+                    <div class="marquee-card"><img src="img/blue_cheese_burger.jpg" alt="Блю Чиз Бургер"><span>Блю Чиз & Груша</span></div>
+                    <div class="marquee-card"><img src="img/glazed_chicken_wings.jpg" alt="Крылышки гриль"><span>Крылышки в глазури</span></div>
+                    <div class="marquee-card"><img src="img/lavender_burger.jpg" alt="Классика Лаванда"><span>Классика Лаванда</span></div>
+                    <div class="marquee-card"><img src="img/jalapeno_burger.jpg" alt="Острый Халапеньо"><span>Острый Халапеньо</span></div>
+                    <div class="marquee-card"><img src="img/combo_set.jpg" alt="Комбо сет"><span>Вечерний Сет</span></div>
+                </div>
+                <!-- Дубликат для бесшовного цикла -->
+                <div class="marquee-group" aria-hidden="true">
+                    <div class="marquee-card"><img src="img/blue_cheese_burger.jpg" alt=""><span>Блю Чиз & Груша</span></div>
+                    <div class="marquee-card"><img src="img/glazed_chicken_wings.jpg" alt=""><span>Крылышки в глазури</span></div>
+                    <div class="marquee-card"><img src="img/lavender_burger.jpg" alt=""><span>Классика Лаванда</span></div>
+                    <div class="marquee-card"><img src="img/jalapeno_burger.jpg" alt=""><span>Острый Халапеньо</span></div>
+                    <div class="marquee-card"><img src="img/combo_set.jpg" alt=""><span>Вечерний Сет</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 2.3: Тёмно-фиолетовая секция с круговым вращением блюд (Орбита как в видео) -->
+    <section class="orbit-section">
+        <div class="container orbit-container reveal">
+            <div class="orbit-ring">
+                <div class="orbit-dish dish-1">
+                    <img src="img/double_smash.jpg" alt="Бургер 1">
+                </div>
+                <div class="orbit-dish dish-2">
+                    <img src="img/french_fries.jpg" alt="Картофель фри">
+                </div>
+                <div class="orbit-dish dish-3">
+                    <img src="img/truffle_burger.jpg" alt="Бургер 2">
+                </div>
+            </div>
+
+            <div class="orbit-center">
+                <span class="orbit-kicker">✦ свежесть в каждой детали</span>
+                <h2>Каждый день <span>заново</span></h2>
+                <p>Собираем заказ только после вашего клика — горячая котлета, хрустящий салат и тёплая булочка.</p>
+                <a href="#menu" class="btn-primary">Выбрать свой бургер</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Заглушка под Этап 3 (Интерактивное меню и корзина) -->
+        <!-- Этап 3: Интерактивное меню с фильтрами -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="menu-header reveal">
+                <span class="pill">Наше меню</span>
+                <h2 class="section-serif">Соберите свой <span>идеальный заказ</span></h2>
+                <p class="section-desc">Выбирайте блюда по категориям — начнём готовить сразу после подтверждения.</p>
+
+                <!-- Кнопки фильтрации по категориям -->
+                <div class="menu-filters" id="menu-filters">
+                    <button class="filter-btn active" data-category="all">Все позиции</button>
+                    <button class="filter-btn" data-category="burgers">Бургеры</button>
+                    <button class="filter-btn" data-category="snacks">Закуски</button>
+                    <button class="filter-btn" data-category="drinks">Напитки</button>
+                    <button class="filter-btn" data-category="sauces">Соусы</button>
+                </div>
+            </div>
+
+            <!-- Сетка карточек (заполняется через JS) -->
+            <div class="menu-grid" id="menu-grid"></div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer class="footer" id="contacts">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-dot">✦</span> Лаванда <span>Гриль</span>
+                </a>
+                <p>Крафтовая бургерная с авторскими соусами, воздушной бриошью и подачей с открытого огня.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="#philosophy">О кухне</a>
+                <a href="#hits">Хиты подачи</a>
+                <a href="#menu">Меню и цены</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <span>ул. Пушкина, д.Колотушкина</span>
+                <span>Ежедневно: 11:00 — 23:00</span>
+                <span>+7 (4212) 00-00-00</span>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 Лаванда Гриль. Концепт-проект для портфолио.</span>
+            <span>Создано на чистом HTML / CSS / JS</span>
+        </div>
+    </footer>
+
+    <!-- Затемнение фона при открытой корзине -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Выезжающая панель корзины -->
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-head">
+            <h3>Ваш заказ</h3>
+            <button class="close-cart" id="close-cart" aria-label="Закрыть">✕</button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <!-- Сюда JS рендерит добавленные блюда -->
+        </div>
+
+        <div class="cart-drawer-foot" id="cart-foot">
+            <div class="delivery-toggle">
+                <button type="button" class="del-btn active" data-type="Самовывоз">Самовывоз</button>
+                <button type="button" class="del-btn" data-type="Доставка">Доставка</button>
+            </div>
+
+            <input type="text" id="order-phone" class="order-input" placeholder="Ваш телефон или @telegram">
+
+            <div class="cart-total-row">
+                <span>Итого к оплате:</span>
+                <strong id="cart-total">0 ₽</strong>
+            </div>
+
+            <button class="btn-primary checkout-btn" id="checkout-btn">Оформить заказ</button>
+        </div>
+    </aside>
+
+    <!-- Всплывающее уведомление об успешном заказе -->
+    <div class="toast" id="toast">✦ Заказ принят! Уже разогреваем гриль.</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
