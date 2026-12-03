@@ -1,100 +1,34 @@
-const parallaxEls = document.querySelectorAll('[data-speed]');
-const modelWrap = document.getElementById('model-wrap');
 const burgerModel = document.getElementById('burger-3d');
-
-// 1. Параллакс при вертикальной прокрутке страницы
 const heroSection = document.getElementById('hero');
 
-window.addEventListener('scroll', function () {
-    const scrollY = window.scrollY;
-    const hideHero = scrollY > window.innerHeight * 1.15;
+// 1. Останавливаем 3D-рендер бургера, когда пользователь пролистал первый экран
+if (heroSection && burgerModel) {
+    const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                burgerModel.play();
+            } else {
+                burgerModel.pause();
+            }
+        });
+    }, { threshold: 0.05 });
 
-    // Скрываем первый слой, когда он уже полностью перекрыт, чтобы не просвечивал в меню
-    if (heroSection) {
-        heroSection.style.visibility = hideHero ? 'hidden' : 'visible';
-    }
+    heroObserver.observe(heroSection);
+}
 
-    if (hideHero) return; // Не тратим ресурсы ноута на анимацию скрытого бургера
-
-    parallaxEls.forEach(function (el) {
-        const speed = parseFloat(el.dataset.speed);
-        el.style.transform = `translateY(${scrollY * speed}px)`;
-    });
-
-    if (modelWrap) {
-        modelWrap.style.transform = `translateY(${scrollY * 0.14}px) scale(${1 - scrollY * 0.00025})`;
-    }
-    if (heroSection) {
-        heroSection.style.visibility = hideHero ? 'hidden' : 'visible';
-        if (burgerModel) {
-            hideHero ? burgerModel.pause() : burgerModel.play();
-        }
-    }
-});
-
-// 3. Плавное появление секций при прокрутке (IntersectionObserver)
+// 2. Плавное появление секций (срабатывает один раз и отключается, не грузит память)
 const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
+const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Перестаём следить после появления
         }
     });
-}, { threshold: 0.15 });
+}, { threshold: 0.1 });
 
-revealEls.forEach(function (el) {
-    revealObserver.observe(el);
-});
+revealEls.forEach(el => revealObserver.observe(el));
 
-// 2. Плавное и отзывчивое вращение мышью/пальцем без ограничения дистанции курсора
-if (modelWrap && burgerModel) {
-    let isDragging = false;
-    let startX = 0;
-    let currentAngle = 0;
-    let targetAngle = 0;
-
-    const maxAngle = 32; // Максимальный угол поворота (в градусах)
-
-    function onStart(clientX) {
-        isDragging = true;
-        startX = clientX;
-        burgerModel.removeAttribute('auto-rotate'); // Паузим автовращение только на время удержания
-    }
-
-    function onMove(clientX) {
-        if (!isDragging) return;
-        const deltaX = clientX - startX;
-        // Быстрый отклик в начале, но плавное ограничение до ±32° при большом уводе курсора
-        targetAngle = maxAngle * Math.tanh(deltaX / 160);
-    }
-
-    function onEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        targetAngle = 0; // Плавно возвращаем к центру после отпускания
-        burgerModel.setAttribute('auto-rotate', ''); // Снова запускаем медленное вращение
-    }
-
-    // События мыши (слушаем window, чтобы можно было увести курсор на любое расстояние)
-    modelWrap.addEventListener('mousedown', (e) => onStart(e.clientX));
-    window.addEventListener('mousemove', (e) => onMove(e.clientX));
-    window.addEventListener('mouseup', onEnd);
-
-    // События касания для телефонов
-    modelWrap.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
-    window.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
-    window.addEventListener('touchend', onEnd);
-
-    // Плавная анимация угла (60 FPS)
-    function animateOrbit() {
-        currentAngle += (targetAngle - currentAngle) * 0.14;
-        if (Math.abs(currentAngle) > 0.01 || isDragging) {
-            burgerModel.setAttribute('camera-orbit', `${currentAngle.toFixed(2)}deg 76deg 105%`);
-        }
-        requestAnimationFrame(animateOrbit);
-    }
-    animateOrbit();
-}
 // 4. База блюд «Лаванда Гриль» и логика интерактивного меню + корзины
 const menuItems = [
     { id: 1, category: 'burgers', title: 'Классика Лаванда', weight: '340 г', price: 460, desc: 'Мраморная котлета, чеддер, маринованный красный лук, салат ромэн и лавандово-смородиновый демиглас.', img: 'img/lavender_burger.jpg' },
