@@ -24,6 +24,12 @@ window.addEventListener('scroll', function () {
     if (modelWrap) {
         modelWrap.style.transform = `translateY(${scrollY * 0.14}px) scale(${1 - scrollY * 0.00025})`;
     }
+    if (heroSection) {
+        heroSection.style.visibility = hideHero ? 'hidden' : 'visible';
+        if (burgerModel) {
+            hideHero ? burgerModel.pause() : burgerModel.play();
+        }
+    }
 });
 
 // 3. Плавное появление секций при прокрутке (IntersectionObserver)
