@@ -263,7 +263,7 @@ model-viewer {
 
 
 .hero-sub {
-    max-width: 480px;
+    max-width: 500px;
     font-size: 15px;
     color: var(--text-light-muted);
 }
