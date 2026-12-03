@@ -213,19 +213,10 @@ a {
     margin-top: 35px;
 }
 
-.title-italic-top {
-    display: block;
-    text-align: left;
-    font-style: italic;
-    color: var(--accent-bright);
-    padding-left: 62%;
-    margin-top: -10px;
-}
-
 .title-bottom {
     display: block;
     text-align: left;
-    padding-left: 60%;
+    padding-left: 64%;
     margin-top: 240px;
 }
 
