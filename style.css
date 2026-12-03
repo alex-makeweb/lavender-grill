@@ -1086,65 +1086,49 @@ model-viewer {
         gap: 28px;
     }
 }
-/* Убираем фризы при скролле */
-body {
-    overflow-x: clip;
-    background-color: var(--bg-dark);
+/* Убираем размытие в шапке — оно сильнее всего грузит видеокарту */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1e182d; /* Плотный цвет вместо полупрозрачного blur */
+    border-bottom: 1px solid var(--border-dark);
 }
 
-/* 1-й слой: Первый экран */
+/* Обычный поток секций без наезда друг на друга */
 .hero {
-    position: sticky;
-    top: 72px; /* Высота шапки */
+    position: relative;
+    top: auto;
     z-index: 1;
-    will-change: transform; /* Выносим на отдельный слой GPU */
 }
 
-/* 2-й слой: Светлая секция "О кухне" */
 .sheet-section {
-    position: sticky;
-    top: 72px; /* Остановится у шапки, когда доедет до верха */
+    position: relative;
     z-index: 2;
     background: var(--bg-main);
-    border-radius: 36px 36px 0 0;
-    padding-bottom: 90px;
-    /* Вместо тяжелой тени используем тонкую границу */
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    transform: translateZ(0); /* Аппаратное ускорение */
+    border-radius: 32px 32px 0 0;
+    padding: 64px 0;
+    margin-top: 0;
+    box-shadow: none; /* Убираем тяжелую тень */
 }
 
-/* 3-й слой: Тёмная орбита */
 .orbit-section {
-    position: sticky;
-    top: 72px;
-    z-index: 3;
+    position: relative;
+    z-index: 2;
     background: var(--bg-dark);
-    border-radius: 36px 36px 0 0;
-    margin-top: -36px;
-    padding-bottom: 90px;
-    border-top: 1px solid rgba(168, 146, 230, 0.2);
-    transform: translateZ(0);
+    padding: 80px 0;
+    margin-top: 0;
+    box-shadow: none;
 }
 
-/* 4-й слой: Меню (наезжает на орбиту и скроллится дальше до конца) */
 .menu-section {
     position: relative;
-    z-index: 4;
+    z-index: 2;
     background: var(--bg-main);
-    border-radius: 36px 36px 0 0;
-    margin-top: -36px;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    transform: translateZ(0);
+    border-radius: 32px 32px 0 0;
+    margin-top: 0;
+    box-shadow: none;
 }
-
-/* 5-й слой: Подвал */
-.footer {
-    position: relative;
-    z-index: 5;
-    background: var(--bg-dark);
-}
-
-
 
 @media (max-width: 768px) {
     .philosophy-grid {
