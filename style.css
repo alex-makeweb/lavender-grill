@@ -210,6 +210,7 @@ a {
     display: block;
     text-align: left;
     padding-left: 10%;
+    margin-top: 35px;
 }
 
 .title-italic-top {
@@ -224,8 +225,8 @@ a {
 .title-bottom {
     display: block;
     text-align: left;
-    padding-left: 56%;
-    margin-top: 165px;
+    padding-left: 58%;
+    margin-top: 220px;
 }
 
 .model-wrap {
