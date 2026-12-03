@@ -217,7 +217,7 @@ a {
     display: block;
     text-align: left;
     padding-left: 64%;
-    margin-top: 240px;
+    margin-top: 260px;
 }
 
 .model-wrap {
@@ -1086,57 +1086,64 @@ model-viewer {
         gap: 28px;
     }
 }
-/* === ЭФФЕКТ НАЛОЖЕНИЯ СЛОЁВ (Sticky Stacking как на видео) === */
-
-/* 1. Первый экран фиксируется, пока на него наезжает светлая секция */
-/* Убираем баг со sticky при быстром скролле */
+/* Убираем фризы при скролле */
 body {
     overflow-x: clip;
+    background-color: var(--bg-dark);
 }
 
+/* 1-й слой: Первый экран */
 .hero {
     position: sticky;
-    top: 72px;
+    top: 72px; /* Высота шапки */
     z-index: 1;
-    isolation: isolate;
+    will-change: transform; /* Выносим на отдельный слой GPU */
 }
 
+/* 2-й слой: Светлая секция "О кухне" */
 .sheet-section {
-    position: relative;
+    position: sticky;
+    top: 72px; /* Остановится у шапки, когда доедет до верха */
     z-index: 2;
     background: var(--bg-main);
     border-radius: 36px 36px 0 0;
-    padding-bottom: 110px; /* Перекрываем стык, чтобы ниже ничего не просвечивало */
-    box-shadow: 0 -24px 60px rgba(15, 11, 26, 0.45);
-    isolation: isolate;
+    padding-bottom: 90px;
+    /* Вместо тяжелой тени используем тонкую границу */
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    transform: translateZ(0); /* Аппаратное ускорение */
 }
 
+/* 3-й слой: Тёмная орбита */
 .orbit-section {
-    position: relative;
+    position: sticky;
+    top: 72px;
     z-index: 3;
     background: var(--bg-dark);
     border-radius: 36px 36px 0 0;
     margin-top: -36px;
-    padding-bottom: 120px;
-    box-shadow: 0 -24px 60px rgba(15, 11, 26, 0.35);
-    isolation: isolate;
+    padding-bottom: 90px;
+    border-top: 1px solid rgba(168, 146, 230, 0.2);
+    transform: translateZ(0);
 }
 
+/* 4-й слой: Меню (наезжает на орбиту и скроллится дальше до конца) */
 .menu-section {
     position: relative;
     z-index: 4;
     background: var(--bg-main);
     border-radius: 36px 36px 0 0;
     margin-top: -36px;
-    box-shadow: 0 -24px 60px rgba(15, 11, 26, 0.35);
-    isolation: isolate;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    transform: translateZ(0);
 }
 
+/* 5-й слой: Подвал */
 .footer {
     position: relative;
     z-index: 5;
     background: var(--bg-dark);
 }
+
 
 
 @media (max-width: 768px) {
