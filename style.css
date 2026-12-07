@@ -339,6 +339,8 @@ model-viewer {
     padding: 64px 0;
     margin-top: 0;
     will-change: transform;
+    overflow-x: clip;
+    contain: paint;
 }
 
 .sheet-placeholder {
@@ -498,6 +500,8 @@ model-viewer {
     gap: 18px;
     overflow: hidden;
     padding: 12px 0 24px;
+    overflow-x: clip;
+    contain: paint;
 }
 
 .marquee-track {
@@ -505,6 +509,7 @@ model-viewer {
     width: max-content;
     gap: 18px;
     will-change: transform;
+    transform: translate3d(0, 0, 0);
 }
 
 .marquee-group {
