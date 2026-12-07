@@ -16,18 +16,95 @@ if (heroSection && burgerModel) {
     heroObserver.observe(heroSection);
 }
 
-// 2. Плавное появление секций (срабатывает один раз и отключается, не грузит память)
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target); // Перестаём следить после появления
-        }
-    });
-}, { threshold: 0.1 });
+// 2. Инициализация Lenis (Плавный скролл) и GSAP ScrollTrigger
+const lenis = new Lenis({
+    duration: 1.1,
+    smooth: true,
+    direction: 'vertical',
+    gestureDirection: 'vertical',
+    smoothTouch: false
+});
 
-revealEls.forEach(el => revealObserver.observe(el));
+lenis.on('scroll', ScrollTrigger.update);
+
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
+
+// GSAP ScrollTrigger Анимации (Awwwards level)
+gsap.registerPlugin(ScrollTrigger);
+
+// Только для десктопов и планшетов (>= 768px)
+ScrollTrigger.matchMedia({
+    "(min-width: 769px)": function() {
+        // 1. Эффект наложения экранов (Sticky Curtain): Hero фиксируется и уменьшается/темнеет при скролле
+        gsap.to('#hero', {
+            scrollTrigger: {
+                trigger: '#hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+                pin: true,
+                pinSpacing: false
+            },
+            scale: 0.95,
+            opacity: 0.6,
+            ease: 'none'
+        });
+
+        // 2. Параллакс декоративных звёздочек (.float-item)
+        document.querySelectorAll('.float-item').forEach(star => {
+            const speed = parseFloat(star.getAttribute('data-speed')) || 0.15;
+            gsap.to(star, {
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                },
+                y: speed * 300,
+                ease: 'none'
+            });
+        });
+    }
+});
+
+// 3. Плавное появление заголовков и карточек через GSAP ScrollTrigger (для всех экранов)
+gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.fromTo(el,
+        { opacity: 0, y: 40 },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+            }
+        }
+    );
+});
+
+// Анимация заголовков .section-serif
+gsap.utils.toArray('.section-serif').forEach(title => {
+    gsap.fromTo(title,
+        { opacity: 0, y: 50 },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: title,
+                start: 'top 88%',
+                toggleActions: 'play none none none'
+            }
+        }
+    );
+});
 
 // 4. База блюд «Лаванда Гриль» и логика интерактивного меню + корзины
 const menuItems = [
@@ -186,3 +263,40 @@ document.getElementById('checkout-btn')?.addEventListener('click', () => {
 // Первый запуск отрисовки
 renderMenu();
 renderCart();
+
+// 5. Плавная прокрутка для всех якорных ссылок (href^="#") через Lenis или нативный fallback
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const href = this.getAttribute('href');
+
+        // Обработка клика на логотип или ссылку "#" (в самый верх)
+        if (href === '#') {
+            if (typeof lenis !== 'undefined' && window.innerWidth >= 768) {
+                lenis.scrollTo(0, { duration: 1.2 });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            return;
+        }
+
+        const target = document.querySelector(href);
+        if (target) {
+            // Если экран меньше 768px или Lenis не используется / выключен
+            if (window.innerWidth < 768 || typeof lenis === 'undefined') {
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - 72;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            } else {
+                // Плавный скролл через Lenis с учетом высоты шапки (offset: -72)
+                lenis.scrollTo(target, {
+                    offset: -72,
+                    duration: 1.2
+                });
+            }
+        }
+    });
+});
