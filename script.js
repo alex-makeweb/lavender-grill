@@ -38,7 +38,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Только для десктопов и планшетов (>= 768px)
 ScrollTrigger.matchMedia({
     "(min-width: 769px)": function() {
-        // 1. Эффект наложения экранов (Sticky Curtain): Hero фиксируется и уменьшается/темнеет при скролле
+        // 1. Hero наезжает на старте
         gsap.to('#hero', {
             scrollTrigger: {
                 trigger: '#hero',
@@ -53,7 +53,22 @@ ScrollTrigger.matchMedia({
             ease: 'none'
         });
 
-        // 2. Параллакс декоративных звёздочек (.float-item)
+        // 2. Спецпредложения (#specials) наезжают на тёмную секцию с орбитой (.orbit-section)
+        gsap.to('.orbit-section', {
+            scrollTrigger: {
+                trigger: '.orbit-section',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+                pin: true,
+                pinSpacing: false
+            },
+            scale: 0.95,
+            opacity: 0.6,
+            ease: 'none'
+        });
+
+        // 3. Параллакс декоративных звёздочек (.float-item)
         document.querySelectorAll('.float-item').forEach(star => {
             const speed = parseFloat(star.getAttribute('data-speed')) || 0.15;
             gsap.to(star, {
@@ -108,6 +123,8 @@ gsap.utils.toArray('.section-serif').forEach(title => {
 
 // 4. База блюд «Лаванда Гриль» и логика интерактивного меню + корзины
 const menuItems = [
+    { id: 101, category: 'combos', isCombo: true, title: 'Лавандовый сет на двоих', weight: 'Сет', price: 1390, desc: '2 бургера «Классика Лаванда», большая порция фри с травами и 2 лавандовых лимонада.', img: 'img/combo_set.jpg' },
+    { id: 102, category: 'combos', isCombo: true, title: 'Трюфельный обед', weight: 'Сет', price: 850, desc: 'Трюфельный Гриль + трюфельный соус + черничный милкшейк по специальной цене.', img: 'img/combo_set.jpg' },
     { id: 1, category: 'burgers', title: 'Классика Лаванда', weight: '340 г', price: 460, desc: 'Мраморная котлета, чеддер, маринованный красный лук, салат ромэн и лавандово-смородиновый демиглас.', img: 'img/lavender_burger.jpg' },
     { id: 2, category: 'burgers', title: 'Двойной Смэш', weight: '390 г', price: 540, desc: 'Две тонкие сочные котлеты с хрустящей корочкой, двойной чеддер, пикули и фирменный соус гриль.', img: 'img/double_smash.jpg' },
     { id: 3, category: 'burgers', title: 'Трюфельный Гриль', weight: '360 г', price: 590, desc: 'Говядина на огне, карамелизированный лук, шампиньоны гриль, сыр эмменталь и трюфельный айоли.', img: 'img/truffle_burger.jpg' },
@@ -137,8 +154,8 @@ const cartTotalEl = document.getElementById('cart-total');
 function renderMenu() {
     if (!menuGrid) return;
     const filtered = currentCategory === 'all'
-        ? menuItems
-        : menuItems.filter(item => item.category === currentCategory);
+        ? menuItems.filter(item => !item.isCombo)
+        : menuItems.filter(item => item.category === currentCategory && !item.isCombo);
 
     menuGrid.innerHTML = filtered.map(item => {
         const qty = cart[item.id] || 0;
@@ -179,6 +196,22 @@ window.changeQty = function (id, delta) {
     }
     renderMenu();
     renderCart();
+
+    // Пружинистая анимация кнопки корзины при добавлении товара
+    if (delta > 0) {
+        const cartBtn = document.getElementById('open-cart');
+        if (cartBtn) {
+            cartBtn.classList.remove('bounce');
+            void cartBtn.offsetWidth; // trigger reflow
+            cartBtn.classList.add('bounce');
+            if (!cartBtn.dataset.bound) {
+                cartBtn.dataset.bound = 'true';
+                cartBtn.addEventListener('animationend', () => {
+                    cartBtn.classList.remove('bounce');
+                });
+            }
+        }
+    }
 };
 
 // Отрисовка боковой корзины
@@ -260,9 +293,92 @@ document.getElementById('checkout-btn')?.addEventListener('click', () => {
     setTimeout(() => toast.classList.remove('show'), 3500);
 });
 
-// Первый запуск отрисовки
+// Первый запуск отрисовки меню и корзины
 renderMenu();
 renderCart();
+
+// Добавление комбо-сетов или спецпредложений в корзину
+window.addComboSet = function (title, price) {
+    // Используем спец ID для комбо сетов, чтобы они уникально добавлялись в корзину
+    const comboId = 'combo_' + title.toLowerCase().replace(/[^a-zа-я0-9]/g, '_');
+    
+    // Если товара еще нет в menuItems, временно зарегистрируем его для рендеринга в корзине
+    if (!menuItems.some(m => m.id === comboId)) {
+        menuItems.push({
+            id: comboId,
+            category: 'combos',
+            title: title,
+            weight: 'Спецпредложение',
+            price: price,
+            desc: 'Фирменный акционный сет от Лаванда Гриль',
+            img: 'img/combo_set.jpg'
+        });
+    }
+
+    changeQty(comboId, 1);
+};
+// 3D-наклон для карточек спецпредложений и комбо (.special-card) под курсором мыши
+const specialsGrid = document.querySelector('.specials-grid');
+if (specialsGrid) {
+    specialsGrid.addEventListener('mousemove', (e) => {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        const card = e.target.closest('.special-card');
+        if (!card) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = -((y - centerY) / centerY) * 5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        card.style.transition = 'transform 0.05s ease-out, box-shadow 0.25s ease';
+    });
+
+    specialsGrid.addEventListener('mouseleave', (e) => {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        const card = e.target.closest('.special-card');
+        if (!card) return;
+
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        card.style.transition = 'transform 0.4s ease, box-shadow 0.25s ease';
+    }, true);
+}
+
+// Делегирование событий для 3D-наклона карточек меню (.menu-card) под курсором мыши
+if (menuGrid) {
+    menuGrid.addEventListener('mousemove', (e) => {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        const card = e.target.closest('.menu-card');
+        if (!card) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; // x position within card
+        const y = e.clientY - rect.top;  // y position within card
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = -((y - centerY) / centerY) * 5; // макс 5 градусов
+        const rotateY = ((x - centerX) / centerX) * 5;   // макс 5 градусов
+
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        card.style.transition = 'transform 0.05s ease-out, box-shadow 0.25s ease';
+    });
+
+    menuGrid.addEventListener('mouseleave', (e) => {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        const card = e.target.closest('.menu-card');
+        if (!card) return;
+
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        card.style.transition = 'transform 0.4s ease, box-shadow 0.25s ease';
+    }, true);
+}
 
 // 5. Плавная прокрутка для всех якорных ссылок (href^="#") через Lenis или нативный fallback
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
