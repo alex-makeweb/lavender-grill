@@ -193,6 +193,64 @@
 
     <!-- Заглушка под Этап 3 (Интерактивное меню и корзина) -->
         <!-- Этап 3: Интерактивное меню с фильтрами -->
+    <!-- Секция «Спецпредложения и комбо» -->
+    <section class="specials-section" id="specials">
+        <div class="container">
+            <div class="specials-header">
+                <span class="pill">✦ Выгода и вкус</span>
+                <h2 class="section-serif">Спецпредложения <span>и комбо</span></h2>
+                <p class="section-desc">Попробуйте фирменные сеты по специальной цене или воспользуйтесь скидкой на самовывоз.</p>
+            </div>
+
+            <div class="specials-grid">
+                <!-- Карточка 1: Лавандовый сет на двоих -->
+                <article class="special-card reveal">
+                    <div class="special-badge">Хит выходных</div>
+                    <div class="special-body">
+                        <h3 class="special-title">Лавандовый сет на двоих</h3>
+                        <p class="special-desc">2 бургера «Классика Лаванда», большая порция фри с травами и 2 лавандовых лимонада</p>
+                    </div>
+                    <div class="special-foot">
+                        <div class="special-prices">
+                            <span class="price-old">1680 ₽</span>
+                            <span class="price-new">1390 ₽</span>
+                        </div>
+                        <button class="add-btn" onclick="changeQty(101, 1)">+ В корзину</button>
+                    </div>
+                </article>
+
+                <!-- Карточка 2: Скидка на самовывоз -->
+                <article class="special-card reveal">
+                    <div class="special-badge badge-accent">−15%</div>
+                    <div class="special-body">
+                        <h3 class="special-title">Скидка на самовывоз</h3>
+                        <p class="special-desc">Заберите заказ сами из бургерной на ул. Пушкина и получите скидку 15% на всё меню</p>
+                    </div>
+                    <div class="special-foot">
+                        <a href="#menu" class="btn-primary special-btn">Перейти к меню</a>
+                    </div>
+                </article>
+
+                <!-- Карточка 3: Трюфельный обед -->
+                <article class="special-card reveal">
+                    <div class="special-badge">Комбо дня</div>
+                    <div class="special-body">
+                        <h3 class="special-title">Трюфельный обед</h3>
+                        <p class="special-desc">Трюфельный Гриль + трюфельный соус + черничный милкшейк по специальной цене</p>
+                    </div>
+                    <div class="special-foot">
+                        <div class="special-prices">
+                            <span class="price-old">990 ₽</span>
+                            <span class="price-new">850 ₽</span>
+                        </div>
+                        <button class="add-btn" onclick="changeQty(102, 1)">+ В корзину</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
     <section class="menu-section" id="menu">
         <div class="container">
             <div class="menu-header">
