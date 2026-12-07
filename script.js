@@ -16,6 +16,24 @@ if (heroSection && burgerModel) {
     heroObserver.observe(heroSection);
 }
 
+// 1.5. IntersectionObserver для бегущей ленты (.marquee-track), управляющий animation-play-state
+const marqueeTracks = document.querySelectorAll('.marquee-track');
+if (marqueeTracks.length > 0) {
+    const marqueeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animationPlayState = 'running';
+            } else {
+                entry.target.style.animationPlayState = 'paused';
+            }
+        });
+    }, { threshold: 0 });
+
+    marqueeTracks.forEach(track => {
+        marqueeObserver.observe(track);
+    });
+}
+
 // 2. Инициализация Lenis (Плавный скролл) и GSAP ScrollTrigger
 const lenis = new Lenis({
     duration: 1.1,
